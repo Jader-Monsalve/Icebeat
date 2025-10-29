@@ -1,0 +1,117 @@
+/* Sparkles animation for titles and buttons */
+.sparkle {
+  position: relative;
+  overflow: visible;
+}
+.sparkle::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  width: 100px; height: 100px;
+  background: url('https://svgshare.com/i/12kF.svg') center/contain no-repeat;
+  opacity: 0.7;
+  pointer-events: none;
+  animation: sparkle-move 2.5s linear infinite;
+  transform: translate(-50%, -60%) scale(0.7);
+}
+@keyframes sparkle-move {
+  0% { opacity: 0.7; transform: translate(-50%, -60%) scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: translate(-50%, -80%) scale(1) rotate(20deg); }
+  100% { opacity: 0.7; transform: translate(-50%, -60%) scale(0.7) rotate(0deg); }
+}
+
+/* Animated color shadow for text */
+.animated-shadow {
+  text-shadow: 0 0 8px #f472b6, 0 0 16px #38bdf8, 0 0 32px #a78bfa;
+  animation: shadow-color 2s infinite alternate;
+}
+@keyframes shadow-color {
+  0% { text-shadow: 0 0 8px #f472b6, 0 0 16px #38bdf8, 0 0 32px #a78bfa; }
+  100% { text-shadow: 0 0 16px #a78bfa, 0 0 32px #f472b6, 0 0 64px #38bdf8; }
+}
+
+/* Neon border flicker */
+.flicker-border {
+  box-shadow: 0 0 16px 4px #f472b6, 0 0 32px 8px #38bdf8;
+  animation: flicker 1.2s infinite alternate;
+}
+@keyframes flicker {
+  0%, 100% { box-shadow: 0 0 16px 4px #f472b6, 0 0 32px 8px #38bdf8; }
+  45% { box-shadow: 0 0 8px 2px #a78bfa, 0 0 16px 4px #f472b6; }
+  50% { box-shadow: 0 0 32px 8px #38bdf8, 0 0 64px 16px #a78bfa; }
+  55% { box-shadow: 0 0 8px 2px #f472b6, 0 0 16px 4px #38bdf8; }
+}
+
+/* Pulse/rebound button */
+.pulse-btn {
+  animation: pulse 1.2s infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 #f472b6; }
+  70% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(244,114,182,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 #f472b6; }
+}
+
+/* Animated waves at bottom */
+.waves {
+  position: fixed;
+  left: 0; bottom: 0;
+  width: 100vw; height: 120px;
+  z-index: 7;
+  pointer-events: none;
+}
+.waves svg {
+  width: 100%; height: 100%;
+  display: block;
+}
+
+/* Social icons glow */
+.social-glow {
+  filter: drop-shadow(0 0 8px #f472b6) drop-shadow(0 0 16px #38bdf8);
+  transition: filter 0.3s;
+}
+.social-glow:hover {
+  filter: drop-shadow(0 0 24px #a78bfa) drop-shadow(0 0 32px #f472b6);
+}
+
+/* Spray graffiti effect (background overlay) */
+.spray-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: url('https://svgshare.com/i/12kG.svg') repeat top left;
+  opacity: 0.08;
+  mix-blend-mode: lighten;
+}
+
+/* Scanline effect */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  width: 100vw;
+  height: 100vh;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.04) 0px,
+    rgba(255,255,255,0.04) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  mix-blend-mode: lighten;
+}
+
+/* Shake on hover for titles */
+.shake-on-hover:hover {
+  animation: shake 0.4s;
+}
+@keyframes shake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}

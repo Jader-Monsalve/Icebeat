@@ -1,22 +1,81 @@
+---
+import Navbar from "../components/Navbar.astro";
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+
 <!doctype html>
+
 <html lang="en">
 	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+	   <meta charset="UTF-8" />
+	   <meta name="viewport" content="width=device-width" />
+	   <link rel="icon" type="image/svg+xml" href="" />
+	   <meta name="generator" content={Astro.generator} />
+	   <title>Astro Basics</title>
+	<link rel="stylesheet" href="/src/assets/tailwind.css" />
+	<link rel="stylesheet" href="/smoke-effect.css" />
+	<link rel="stylesheet" href="/visual-effects.css" />
+	<link rel="stylesheet" href="/extra-effects.css" />
+   </head>
+
+
+<body class="scroll-smooth bg-black">
+				<!-- Spray graffiti overlay -->
+				<div class="spray-bg"></div>
+				<!-- Partículas flotantes -->
+		<!-- Ondas animadas en el fondo -->
+		<div class="waves">
+			<svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<path fill="#a78bfa" fill-opacity="0.18" d="M0,80 C360,120 1080,0 1440,80 L1440,120 L0,120 Z"></path>
+				<path fill="#38bdf8" fill-opacity="0.12" d="M0,100 C400,60 1040,140 1440,100 L1440,120 L0,120 Z"></path>
+				<path fill="#f472b6" fill-opacity="0.10" d="M0,110 C500,90 940,130 1440,110 L1440,120 L0,120 Z"></path>
+			</svg>
+		</div>
+				<div class="particles-bg">
+					<div class="particle p1"></div>
+					<div class="particle p2"></div>
+					<div class="particle p3"></div>
+					<div class="particle p4"></div>
+					<div class="particle p5"></div>
+				</div>
+			<!-- Advertencia superior tipo carrusel -->
+		<div class="w-full bg-transparent text-white font-bold text-sm py-2 overflow-hidden relative uppercase tracking-wide z-[100] fixed top-0 left-0">
+					<div class="whitespace-nowrap animate-marquee flex gap-12">
+						<span>
+							• El exceso de alcohol es <span class="text-green-300">perjudicial para el juicio</span>. Prohíbase el expendio de bebidas embriagantes a menores de edad. •
+						</span>
+						<span>
+							• El consumo de vapes es solo para mayores de <span class="text-pink-300">18 años</span>. Prohíbase la venta a menores de edad. •
+						</span>
+			</div>
+			<style>
+				@keyframes marquee {
+					0% { transform: translateX(100%); }
+					100% { transform: translateX(-100%); }
+				}
+				.animate-marquee {
+					animation: marquee 18s linear infinite;
+				}
+			</style>
+		</div>
+		<div class="pt-40">
+			<Navbar />
+			<slot />
+		</div>
+   </body>
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: #000 !important;
+  }
 </style>
